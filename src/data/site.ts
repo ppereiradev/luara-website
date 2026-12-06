@@ -1,0 +1,75 @@
+// All the site's content in one place.
+
+export const site = {
+  name: "Luara Luiza",
+  title: "Dra. Luara Luiza",
+  role: "Cirurgiã-Dentista",
+  specialties: "Prótese Dentária & Dentística",
+  city: "Caruaru, PE",
+  cro: "CRO-PE 17.503",
+  description:
+    "Dra. Luara Luiza, cirurgiã-dentista especialista em Prótese Dentária e Dentística. Consultas na QualyClinic Odontologia Especializada, em Caruaru, PE.",
+};
+
+// Fill in to show the buttons in the contact section (leave empty to hide).
+export const contact = {
+  // QualyClinic scheduling (Caruaru)
+  whatsapp: "558182000141",
+  phoneLabel: "(81) 8200-0141",
+  whatsappMessage: "Olá, gostaria de agendar uma consulta com a Dra. Luara Luiza, por favor.",
+  instagram: "", // e.g. "https://www.instagram.com/usuario"
+  email: "",
+};
+
+export const about = [
+  "Sou cirurgiã-dentista formada em Odontologia pela Uninassau Caruaru, especialista em Prótese Dentária e Dentística pelo IOA IOP, em Campina Grande.",
+  "Acredito que cada sorriso é único. Por isso, meu trabalho une técnica, estudo constante e atenção aos detalhes, para devolver função, saúde e naturalidade a cada paciente.",
+  "Atendo em Caruaru, na QualyClinic Odontologia Especializada, e também em Garanhuns, na Albuquerque Odontologia.",
+];
+
+export const education = [
+  {
+    title: "Especialização em Prótese Dentária e Dentística",
+    place: "IOA IOP · Campina Grande, PB",
+  },
+  {
+    title: "Aperfeiçoamento em Dentística",
+    place: "Primazzia",
+  },
+  {
+    title: "Atualização em Dentística",
+    place: "Primazzia",
+  },
+  {
+    title: "Graduação em Odontologia",
+    place: "Uninassau · Caruaru, PE",
+  },
+];
+
+// Clinics: same card size and info. QualyClinic (Caruaru) comes first, on a white
+// background, and has the booking button.
+export const clinics = [
+  {
+    id: "qualy",
+    name: "QualyClinic Odontologia Especializada",
+    city: "Caruaru, PE",
+    address: "Av. Aracati, 248 · Bairro Universitário",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=QualyClinic+Av.+Aracati+248+Caruaru+PE",
+    highlight: true,
+  },
+  {
+    id: "albuquerque",
+    name: "Albuquerque Odontologia",
+    city: "Garanhuns, PE",
+    address: "R. Quinze de Novembro, 237 · São José",
+    mapUrl:
+      "https://www.google.com/maps/search/?api=1&query=Albuquerque+Odontologia+R.+Quinze+de+Novembro+237+S%C3%A3o+Jos%C3%A9+Garanhuns+PE+55295-230",
+    highlight: false,
+  },
+];
+export const mainClinic = clinics[0];
+
+// WhatsApp link that opens the chat with the message already written
+export const whatsappLink = contact.whatsapp
+  ? `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(contact.whatsappMessage)}`
+  : "";

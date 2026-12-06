@@ -1,12 +1,9 @@
-version: "3.9"
-
 services:
-  website:
-    stdin_open: true
-    tty: true
-    build:
-      context: .
+  site:
+    build: .
+    container_name: luara-website
     ports:
-      - "3000:3000"
+      - "4321:4321"
     volumes:
-      - ./website/:/home/website-user/website
+      - ./src:/app/src
+      - ./public:/app/public

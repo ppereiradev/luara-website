@@ -1,0 +1,972 @@
+---
+import { Image } from "astro:assets";
+import "../styles/global.css";
+import { site, contact, about, education, clinics, mainClinic, whatsappLink } from "../data/site";
+
+import portraitJaleco from "../assets/portrait/luara-jaleco.png";
+import portraitBlack from "../assets/portrait/luara-black.png";
+import work1 from "../assets/work/work1.jpg";
+import work2 from "../assets/work/work2.jpg";
+import work3 from "../assets/work/work3.jpg";
+import work4 from "../assets/work/work4.jpg";
+import caseBefore from "../assets/work/case-before.jpg";
+import caseAfter from "../assets/work/case-after.jpg";
+import qualySymbol from "../assets/clinics/qualy-symbol.jpg";
+import qualyWordmark from "../assets/clinics/qualy-wordmark.png";
+import albuquerqueSymbol from "../assets/clinics/albuquerque-symbol.jpg";
+import albuquerqueWordmark from "../assets/clinics/albuquerque-wordmark.png";
+
+// each clinic's own symbol and lettering (cut from their logos, to keep the brands intact)
+const clinicArt: Record<string, { symbol: ImageMetadata; wordmark: ImageMetadata }> = {
+  qualy: { symbol: qualySymbol, wordmark: qualyWordmark },
+  albuquerque: { symbol: albuquerqueSymbol, wordmark: albuquerqueWordmark },
+};
+
+const base = import.meta.env.BASE_URL;
+const year = new Date().getFullYear();
+
+const nav = [
+  { href: "#sobre", label: "Sobre" },
+  { href: "#trabalhos", label: "Trabalhos" },
+  { href: "#formacao", label: "Formação" },
+  { href: "#atendimento", label: "Atendimento" },
+  { href: "#contato", label: "Contato" },
+];
+
+// `img` = single photo; `before`/`after` = side-by-side collage
+type Work = { caption: string; note: string; img?: ImageMetadata; before?: ImageMetadata; after?: ImageMetadata };
+const works: Work[] = [
+  { img: work3, caption: "Harmonia do sorriso", note: "Estética anterior" },
+  { img: work1, caption: "Estética anterior", note: "Antes & depois" },
+  { img: work2, caption: "Forma & detalhe", note: "Anatomia em resina" },
+  { before: caseBefore, after: caseAfter, caption: "Reabilitação do sorriso", note: "Antes & depois" },
+  { img: work4, caption: "Clareamento dental", note: "Antes & depois" },
+];
+
+const hasContact = Boolean(contact.whatsapp || contact.instagram || contact.email);
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title} · {site.role}</title>
+    <meta name="description" content={site.description} />
+    <meta name="theme-color" content="#f6f3ef" />
+    <link rel="icon" href={`${base}favicon.ico`} />
+    <meta property="og:title" content={`${site.title} · ${site.role}`} />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Mrs+Saint+Delafield&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header-inner">
+        <a href="#inicio" class="logo">LUARA LUIZA</a>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Abrir menu" />
+        <nav class="nav" aria-label="Principal">
+          {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+        </nav>
+        <label for="menu-toggle" class="burger" aria-hidden="true"><span></span><span></span></label>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section id="inicio" class="hero">
+        <div class="container">
+          <span class="rule"></span>
+          <p class="eyebrow">{site.role} · {site.cro}</p>
+          <h1 class="display hero-title">{site.title}</h1>
+          <p class="hero-sub">{site.specialties}</p>
+          <p class="hero-city">QualyClinic · {mainClinic.city}</p>
+        </div>
+      </section>
+
+      <!-- SOBRE -->
+      <section id="sobre" class="about">
+        <div class="container about-grid">
+          <div class="arch reveal">
+            <Image
+              src={portraitJaleco}
+              alt="Dra. Luara Luiza de jaleco"
+              widths={[420, 640, 900]}
+              sizes="(max-width: 860px) 90vw, 480px"
+              format="webp"
+              loading="eager"
+            />
+          </div>
+          <div class="about-text reveal">
+            <p class="signature" aria-hidden="true">Luara Luiza</p>
+            <h2 class="display about-title">Sobre mim</h2>
+            {about.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+        </div>
+      </section>
+
+      <!-- TRABALHOS -->
+      <section id="trabalhos" class="section works">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="rule"></span>
+            <h2 class="display">Trabalhos</h2>
+            <p>Alguns casos do meu dia a dia no consultório: cuidado, precisão e naturalidade em cada detalhe.</p>
+            <p class="swipe-hint" aria-hidden="true">deslize para o lado →</p>
+          </div>
+          <div class="works-grid" role="list">
+            {
+              works.map((w, i) => (
+                <figure class:list={["work reveal", `work-${i + 1}`, { "work-pair": w.before }]} role="listitem">
+                  {w.img && (
+                    <div class="work-img">
+                      <Image
+                        src={w.img}
+                        alt={`${w.caption}: caso clínico da Dra. Luara Luiza`}
+                        widths={[400, 700, 1000]}
+                        sizes="(max-width: 860px) 90vw, 380px"
+                        format="webp"
+                      />
+                    </div>
+                  )}
+                  {w.before && w.after && (
+                    <div class="pair">
+                      <div class="pair-half">
+                        <Image src={w.before} alt={`${w.caption}: antes`} widths={[300, 500, 800]} sizes="(max-width: 860px) 45vw, 380px" format="webp" />
+                        <span class="pair-label">Antes</span>
+                      </div>
+                      <div class="pair-half">
+                        <Image src={w.after} alt={`${w.caption}: depois`} widths={[300, 500, 800]} sizes="(max-width: 860px) 45vw, 380px" format="webp" />
+                        <span class="pair-label">Depois</span>
+                        <span class="pair-cro">Dra Luara Luiza · {site.cro}</span>
+                      </div>
+                    </div>
+                  )}
+                  <figcaption>
+                    <span class="work-num">0{i + 1}</span>
+                    <span>
+                      <strong>{w.caption}</strong>
+                      <em>{w.note}</em>
+                    </span>
+                  </figcaption>
+                </figure>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- FORMAÇÃO -->
+      <section id="formacao" class="section education">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="rule"></span>
+            <h2 class="display">Formação</h2>
+          </div>
+          <ol class="list">
+            {
+              education.map((e, i) => (
+                <li class="reveal">
+                  <span class="list-num">0{i + 1}</span>
+                  <span class="list-title">{e.title}</span>
+                  <span class="list-meta">{e.place}</span>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </section>
+
+      <!-- ATENDIMENTO -->
+      <section id="atendimento" class="section clinics">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="rule"></span>
+            <h2 class="display">Atendimento</h2>
+            <p>Onde agendar sua consulta.</p>
+          </div>
+
+          <div class="clinic-grid">
+            {
+              clinics.map((c) => (
+                <article class:list={["clinic reveal", { highlight: c.highlight }]}>
+                  <div class="logo-plate">
+                    <Image src={clinicArt[c.id].symbol} alt="" width={240} format="webp" />
+                  </div>
+                  <span class="eyebrow">{c.city}</span>
+                  <h3 class="wordmark">
+                    <Image src={clinicArt[c.id].wordmark} alt={c.name} height={160} format="webp" />
+                  </h3>
+                  <a class="clinic-address" href={c.mapUrl} target="_blank" rel="noopener noreferrer">
+                    {c.address && <span class="street">{c.address}</span>}
+                    <span class="map">Ver no mapa →</span>
+                  </a>
+                  {c.highlight && (
+                    <a
+                      class="btn solid"
+                      href={whatsappLink || "#contato"}
+                      target={whatsappLink ? "_blank" : undefined}
+                      rel="noopener noreferrer"
+                    >
+                      Agendar em Caruaru
+                    </a>
+                  )}
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTATO -->
+      <section id="contato" class="section contact">
+        <div class="container contact-grid">
+          <div class="contact-text reveal">
+            <span class="rule left"></span>
+            <h2 class="display">Vamos cuidar do seu sorriso?</h2>
+            <p>
+              Agende sua consulta na {mainClinic.name}, em Caruaru. Será um prazer receber você.
+            </p>
+            {contact.phoneLabel && <p class="phone">WhatsApp · {contact.phoneLabel}</p>}
+            {
+              hasContact && (
+                <div class="buttons">
+                  {contact.whatsapp && (
+                    <a class="btn solid" href={whatsappLink} target="_blank" rel="noopener noreferrer">
+                      Agendar pelo WhatsApp
+                    </a>
+                  )}
+                  {contact.instagram && (
+                    <a class="btn" href={contact.instagram} target="_blank" rel="noopener noreferrer">
+                      Instagram
+                    </a>
+                  )}
+                  {contact.email && (
+                    <a class="btn" href={`mailto:${contact.email}`}>
+                      E-mail
+                    </a>
+                  )}
+                </div>
+              )
+            }
+          </div>
+          <div class="arch arch-small reveal">
+            <Image
+              src={portraitBlack}
+              alt="Dra. Luara Luiza"
+              widths={[360, 560, 800]}
+              sizes="(max-width: 860px) 70vw, 380px"
+              format="webp"
+            />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span class="logo">LUARA LUIZA</span>
+        <span>{site.role} · {site.cro}</span>
+        <span>© {year}</span>
+      </div>
+    </footer>
+
+    {
+      contact.whatsapp && (
+        <a class="wa-float" href={whatsappLink} target="_blank" rel="noopener noreferrer">
+          Agendar
+        </a>
+      )
+    }
+
+    <script>
+      // fade-in sections as they enter the viewport
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+      // close the mobile menu after choosing a section
+      const toggle = document.getElementById("menu-toggle") as HTMLInputElement | null;
+      document.querySelectorAll(".nav a").forEach((a) =>
+        a.addEventListener("click", () => {
+          if (toggle) toggle.checked = false;
+        }),
+      );
+    </script>
+  </body>
+</html>
+
+<style>
+  /* =========================================================
+     MOBILE FIRST: base styles target phones (~360–430px);
+     larger screens are enhanced with min-width queries.
+     ========================================================= */
+
+  /* ---------- header ---------- */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(246, 243, 239, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid transparent;
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4rem;
+  }
+  .logo {
+    font-family: var(--logo);
+    font-size: 1rem;
+    letter-spacing: 0.18em;
+    text-decoration: none;
+    white-space: nowrap;
+    position: relative;
+    z-index: 2;
+  }
+  .menu-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .burger {
+    position: relative;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    align-content: center;
+    gap: 9px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .burger span {
+    height: 1px;
+    background: var(--ink);
+    transition: transform 0.3s ease;
+  }
+  /* full-screen menu on phones */
+  .nav {
+    position: fixed;
+    inset: 0;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    background: var(--paper);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s;
+  }
+  .nav a {
+    font-family: var(--display);
+    font-size: 2.2rem;
+    text-decoration: none;
+    padding: 0.5rem 1.5rem;
+    min-height: 44px;
+  }
+  .menu-toggle:checked ~ .nav {
+    opacity: 1;
+    visibility: visible;
+  }
+  .menu-toggle:checked ~ .burger span:first-child {
+    transform: translateY(5px) rotate(45deg);
+  }
+  .menu-toggle:checked ~ .burger span:last-child {
+    transform: translateY(-5px) rotate(-45deg);
+  }
+  .menu-toggle:focus-visible ~ .burger {
+    outline: 1px solid var(--ink);
+    outline-offset: 4px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    text-align: center;
+    padding: 3rem 0 2.5rem;
+  }
+  .hero .rule {
+    width: 70px;
+    margin-bottom: 1.6rem;
+  }
+  .hero .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.26em;
+    margin: 0;
+  }
+  .hero-title {
+    font-size: clamp(3rem, 14.5vw, 8.5rem);
+    margin: 0.8rem 0 0.6rem;
+  }
+  .hero-sub {
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .hero-city {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin: 1.2rem 0 0;
+  }
+
+  /* ---------- about ---------- */
+  .about {
+    padding: 0 0 4.5rem;
+  }
+  .about-grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .arch {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    width: 100%;
+    max-width: 420px;
+    justify-self: center;
+    border-radius: 999px 999px 0 0;
+    background: linear-gradient(180deg, var(--sand), var(--paper-deep));
+    overflow: hidden;
+  }
+  .arch img {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    height: 94%;
+    width: auto;
+    max-width: none;
+  }
+  .signature {
+    font-family: var(--sign);
+    font-size: 3.6rem;
+    line-height: 1;
+    color: var(--ink);
+    margin: 0 0 0.25rem;
+    transform: rotate(-5deg);
+    transform-origin: left;
+  }
+  .about-title {
+    font-size: 2.4rem;
+    margin-bottom: 1.2rem;
+  }
+
+  /* ---------- works: swipeable carousel on phones ---------- */
+  .works {
+    background: var(--paper-deep);
+  }
+  .swipe-hint {
+    font-size: 0.75rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    margin: 0;
+  }
+  .works-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 80%;
+    gap: 1.1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--gutter);
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) 1rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .works-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .work {
+    margin: 0;
+    scroll-snap-align: start;
+  }
+  .work-img {
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: var(--sand);
+  }
+  .work-1 .work-img {
+    border-radius: 999px 999px 0 0;
+  }
+  /* before/after collage */
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    background: #fff;
+    padding: 4px;
+  }
+  .pair-half {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 2 / 5; /* same height as the single photos in the phone carousel */
+    background: var(--sand);
+  }
+  .pair-half img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s ease;
+  }
+  .pair-label {
+    position: absolute;
+    top: 0.8rem;
+    left: 0.9rem;
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+  }
+  .pair-cro {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 1rem;
+    writing-mode: vertical-rl;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+  }
+  .work-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s ease;
+  }
+  figcaption {
+    display: flex;
+    gap: 0.9rem;
+    align-items: baseline;
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.98rem;
+  }
+  .work-num {
+    font-family: var(--display);
+    font-size: 1.2rem;
+  }
+  figcaption strong {
+    display: block;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
+  figcaption em {
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+  }
+
+  /* ---------- education ---------- */
+  .list {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 900px;
+    border-top: 1px solid var(--line);
+  }
+  .list li {
+    display: grid;
+    grid-template-columns: 2.6rem 1fr;
+    column-gap: 0.75rem;
+    row-gap: 0.35rem;
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .list-num {
+    font-family: var(--display);
+    font-size: 1.2rem;
+    line-height: 1.6;
+  }
+  .list-title {
+    font-family: var(--display);
+    font-size: 1.45rem;
+    line-height: 1.3;
+  }
+  .list-meta {
+    grid-column: 2;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* ---------- clinics ---------- */
+  .clinics {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .clinics p,
+  .clinics .eyebrow {
+    color: rgba(246, 243, 239, 0.72);
+  }
+  .clinics .rule {
+    background: var(--paper);
+  }
+  .clinic-grid {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .clinic {
+    text-align: center;
+    border-radius: 999px 999px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3.5rem 1.5rem 2.5rem;
+    background: var(--paper-deep);
+    color: var(--ink);
+  }
+  /* QualyClinic: white background for emphasis */
+  .clinic.highlight {
+    background: #fff;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.5);
+  }
+  .clinics .clinic .eyebrow {
+    color: var(--ink-soft);
+    font-size: 0.72rem;
+  }
+  .logo-plate {
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    margin-bottom: 1.3rem;
+    box-shadow: 0 10px 30px -14px rgba(11, 50, 67, 0.45);
+    overflow: hidden;
+  }
+  .clinic.highlight .logo-plate {
+    box-shadow: 0 0 0 1px rgba(11, 50, 67, 0.08), 0 10px 30px -14px rgba(11, 50, 67, 0.45);
+  }
+  .logo-plate img {
+    width: 72%;
+    height: 72%;
+    object-fit: contain;
+  }
+  .clinic.highlight .logo-plate img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .wordmark {
+    margin: 1rem 0 0;
+    height: 64px;
+    display: grid;
+    place-items: center;
+    width: 100%;
+  }
+  .wordmark img {
+    max-height: 100%;
+    max-width: min(100%, 300px);
+    width: auto;
+    object-fit: contain;
+  }
+  .clinic-address {
+    display: grid;
+    gap: 0.25rem;
+    margin: 1.4rem 0 0;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .clinic-address .map {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+  .clinic .btn {
+    width: 100%;
+    max-width: 300px;
+    margin-top: 1.6rem;
+  }
+
+  /* ---------- contact ---------- */
+  .contact-grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .arch-small {
+    max-width: 300px;
+  }
+  .rule.left {
+    width: 70px;
+    margin: 0 0 1.8rem;
+  }
+  .contact h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.2rem;
+  }
+  .contact .phone {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin: 0;
+  }
+  .buttons {
+    display: grid;
+    gap: 0.8rem;
+    margin-top: 1.8rem;
+  }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 2rem;
+    border: 1px solid var(--ink);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    transition: background 0.3s, color 0.3s;
+  }
+  .btn.solid {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* floating "book" button on phones (shown when WhatsApp is set) */
+  .wa-float {
+    position: fixed;
+    right: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 1.4rem;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    box-shadow: 0 10px 30px -10px rgba(11, 50, 67, 0.55);
+  }
+
+  /* ---------- footer ---------- */
+  .footer {
+    border-top: 1px solid var(--line);
+    padding: 2rem 0 5.5rem;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+  .footer-inner {
+    display: grid;
+    gap: 0.4rem;
+    justify-items: center;
+    text-align: center;
+  }
+  .footer .logo {
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+
+  /* =================== tablet ≥ 700px =================== */
+  @media (min-width: 700px) {
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+    }
+    .hero-sub {
+      font-size: 1.15rem;
+    }
+    .signature {
+      font-size: 5rem;
+    }
+    .about-title {
+      font-size: 3rem;
+    }
+    .works-grid {
+      grid-auto-columns: 44%;
+    }
+    .clinic-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+      align-items: stretch;
+    }
+    .clinic {
+      padding: 4.5rem 2.5rem 3rem;
+    }
+    .logo-plate {
+      width: 120px;
+      height: 120px;
+    }
+    .list li {
+      grid-template-columns: 4rem 1fr auto;
+      align-items: baseline;
+      padding: 2rem 0.5rem;
+    }
+    .list-meta {
+      grid-column: auto;
+      text-align: right;
+    }
+    .list-title {
+      font-size: 1.8rem;
+    }
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .footer {
+      padding-bottom: 2.5rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+    }
+  }
+
+  /* =================== desktop ≥ 1000px =================== */
+  @media (min-width: 1000px) {
+    .header-inner {
+      height: 5.5rem;
+    }
+    .logo {
+      font-size: 1.15rem;
+    }
+    .burger {
+      display: none;
+    }
+    .nav {
+      position: static;
+      height: auto;
+      flex-direction: row;
+      gap: 2.4rem;
+      background: none;
+      opacity: 1;
+      visibility: visible;
+    }
+    .nav a {
+      font-family: var(--body);
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0;
+      min-height: 0;
+      position: relative;
+    }
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 1px;
+      background: var(--ink);
+      transition: width 0.35s ease;
+    }
+    .nav a:hover::after {
+      width: 100%;
+    }
+    .hero {
+      padding: 5rem 0 4rem;
+    }
+    .hero .rule,
+    .rule.left {
+      width: 110px;
+    }
+    .about {
+      padding: 2rem 0 7rem;
+    }
+    .about-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 6rem;
+      align-items: center;
+    }
+    .arch {
+      max-width: 480px;
+      aspect-ratio: 4 / 5.2;
+    }
+    .signature {
+      font-size: 6rem;
+    }
+    .about-title {
+      font-size: 3.4rem;
+      margin-bottom: 1.8rem;
+    }
+    .swipe-hint {
+      display: none;
+    }
+    .works-grid {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.5rem;
+      overflow: visible;
+      margin: 0;
+      padding: 0;
+      align-items: start;
+    }
+    .work-2 {
+      margin-top: 5rem;
+    }
+    /* collage spans two columns on desktop */
+    .work-pair {
+      grid-column: span 2;
+    }
+    .pair-half {
+      aspect-ratio: 4 / 5;
+    }
+    .work:hover .work-img img,
+    .work:hover .pair-half img {
+      transform: scale(1.04);
+    }
+    .contact-grid {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 5rem;
+      align-items: center;
+    }
+    .arch-small {
+      max-width: 380px;
+    }
+    .contact h2 {
+      font-size: 4.2rem;
+      margin-bottom: 1.8rem;
+    }
+    .btn:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .btn.solid:hover {
+      background: transparent;
+      color: var(--ink);
+    }
+    .wa-float {
+      display: none;
+    }
+  }
+</style>

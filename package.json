@@ -1,0 +1,21 @@
+{
+  "name": "luara-website",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Website da Dra. Luara Luiza, cirurgiã-dentista",
+  "scripts": {
+    "dev": "astro dev --host",
+    "build": "astro build",
+    "preview": "astro preview --host",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^7.4.14",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}
