@@ -14,8 +14,10 @@ export const site = {
 // Fill in to show the buttons in the contact section (leave empty to hide).
 export const contact = {
   // QualyClinic scheduling (Caruaru)
+  // WhatsApp registers this account without the 9th digit: 558182000141 opens the
+  // "Qualy Clinic Odontologia Avançada" profile; 5581982000141 does not resolve to it.
   whatsapp: "558182000141",
-  phoneLabel: "(81) 8200-0141",
+  phoneLabel: "(81) 98200-0141",
   whatsappMessage: "Olá, gostaria de agendar uma consulta com a Dra. Luara Luiza, por favor.",
   instagram: "", // e.g. "https://www.instagram.com/usuario"
   email: "",
