@@ -54,7 +54,9 @@ const hasContact = Boolean(contact.whatsapp || contact.instagram || contact.emai
     <title>{site.title} · {site.role}</title>
     <meta name="description" content={site.description} />
     <meta name="theme-color" content="#f6f3ef" />
-    <link rel="icon" href={`${base}favicon.ico`} />
+    <link rel="icon" href={`${base}favicon.ico`} sizes="any" />
+    <link rel="icon" type="image/png" href={`${base}icon-512.png`} />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
     <meta property="og:title" content={`${site.title} · ${site.role}`} />
     <meta property="og:description" content={site.description} />
     <meta property="og:type" content="website" />
