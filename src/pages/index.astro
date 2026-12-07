@@ -82,6 +82,7 @@ const jsonLd = {
       telephone: "+55 81 98200-0141",
       address: place(mainClinic).address,
       hasMap: mainClinic.mapUrl,
+      sameAs: [contact.instagram],
       areaServed: ["Caruaru", "Garanhuns", "Agreste de Pernambuco"].map((name) => ({ "@type": "City", name })),
       medicalSpecialty: "Dentistry",
       availableService: treatments.map((t) => ({ "@type": "MedicalProcedure", name: t.name })),
@@ -94,6 +95,7 @@ const jsonLd = {
       name: site.title,
       alternateName: site.alternateNames,
       jobTitle: "Cirurgiã-Dentista",
+      sameAs: [contact.instagram],
       description: `${site.role} · ${site.specialties} · ${site.cro}`,
       image: ogImage,
       url: site.url,
@@ -389,8 +391,8 @@ const jsonLd = {
                     </a>
                   )}
                   {contact.instagram && (
-                    <a class="btn" href={contact.instagram} target="_blank" rel="noopener noreferrer">
-                      Instagram
+                    <a class="btn" href={contact.instagram} target="_blank" rel="noopener noreferrer me">
+                      Instagram {contact.instagramHandle}
                     </a>
                   )}
                   {contact.email && (
@@ -419,6 +421,7 @@ const jsonLd = {
       <div class="container footer-inner">
         <span class="logo">LUARA LUIZA</span>
         <span>{site.role} · {site.cro}</span>
+        <a class="footer-ig" href={contact.instagram} target="_blank" rel="noopener noreferrer me">{contact.instagramHandle}</a>
         <span>© {year}</span>
       </div>
     </footer>
@@ -1063,6 +1066,14 @@ const jsonLd = {
     gap: 0.4rem;
     justify-items: center;
     text-align: center;
+  }
+  .footer-ig {
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+  }
+  .footer-ig:hover {
+    text-decoration: underline;
   }
   .footer .logo {
     color: var(--ink);

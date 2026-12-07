@@ -35,7 +35,8 @@ export const contact = {
   whatsapp: "558182000141",
   phoneLabel: "(81) 98200-0141",
   whatsappMessage: "Olá, gostaria de agendar uma consulta com a Dra. Luara Luiza, por favor.",
-  instagram: "", // e.g. "https://www.instagram.com/usuario"
+  instagram: "https://www.instagram.com/luaralzo/",
+  instagramHandle: "@luaralzo",
   email: "",
 };
 
