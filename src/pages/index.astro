@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import "../styles/global.css";
-import { site, contact, about, education, clinics, mainClinic, whatsappLink } from "../data/site";
+import { site, contact, about, education, courses, clinics, mainClinic, whatsappLink } from "../data/site";
 
 import portraitScrubs from "../assets/portrait/luara-scrubs.jpg";
 import portraitBlack from "../assets/portrait/luara-black.png";
@@ -21,6 +21,10 @@ const clinicArt: Record<string, { symbol: ImageMetadata; wordmark: ImageMetadata
   qualy: { symbol: qualySymbol, wordmark: qualyWordmark },
   albuquerque: { symbol: albuquerqueSymbol, wordmark: albuquerqueWordmark },
 };
+
+// course photos, keyed by file name (src/assets/courses/*.jpg)
+const coursePhotos = import.meta.glob<{ default: ImageMetadata }>("../assets/courses/*.jpg", { eager: true });
+const coursePhoto = (name: string) => coursePhotos[`../assets/courses/${name}.jpg`].default;
 
 const base = import.meta.env.BASE_URL;
 const year = new Date().getFullYear();
@@ -182,6 +186,38 @@ const hasContact = Boolean(contact.whatsapp || contact.instagram || contact.emai
               ))
             }
           </ol>
+
+          <div class="courses reveal">
+            <div class="courses-head">
+              <div>
+                <p class="eyebrow">Cursos & imersões</p>
+                <h3 class="display">Sempre estudando</h3>
+              </div>
+              <div class="courses-nav" aria-hidden="true">
+                <button type="button" class="nav-btn" data-dir="-1" tabindex="-1">←</button>
+                <button type="button" class="nav-btn" data-dir="1" tabindex="-1">→</button>
+              </div>
+            </div>
+            <div class="courses-track" role="list" aria-label="Fotos dos cursos e imersões">
+              {
+                courses.map((c) => (
+                  <figure class="course" role="listitem">
+                    <div class="course-img">
+                      <Image
+                        src={coursePhoto(c.photo)}
+                        alt={`Dra. Luara Luiza com o certificado: ${c.caption}`}
+                        widths={[360, 600, 900]}
+                        sizes="(max-width: 700px) 78vw, 340px"
+                        format="webp"
+                        style={`object-position:${c.position}`}
+                      />
+                    </div>
+                    <figcaption>{c.caption}</figcaption>
+                  </figure>
+                ))
+              }
+            </div>
+          </div>
         </div>
       </section>
 
@@ -301,6 +337,17 @@ const hasContact = Boolean(contact.whatsapp || contact.instagram || contact.emai
         { threshold: 0.12 },
       );
       document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+      // course carousel arrows (desktop); on phones it is swiped
+      const track = document.querySelector<HTMLElement>(".courses-track");
+      document.querySelectorAll<HTMLButtonElement>(".courses-nav .nav-btn").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          if (!track) return;
+          const card = track.querySelector<HTMLElement>(".course");
+          const step = card ? card.offsetWidth + 20 : track.clientWidth * 0.8;
+          track.scrollBy({ left: step * Number(btn.dataset.dir), behavior: "smooth" });
+        }),
+      );
 
       // close the mobile menu after choosing a section
       const toggle = document.getElementById("menu-toggle") as HTMLInputElement | null;
@@ -625,6 +672,83 @@ const hasContact = Boolean(contact.whatsapp || contact.instagram || contact.emai
     letter-spacing: 0.08em;
   }
 
+  /* ---------- courses carousel ---------- */
+  .courses {
+    margin-top: 4rem;
+  }
+  .courses-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .courses-head .eyebrow {
+    margin: 0 0 0.3rem;
+    font-size: 0.7rem;
+  }
+  .courses-head h3 {
+    font-size: 2rem;
+  }
+  .courses-nav {
+    display: none;
+    gap: 0.6rem;
+  }
+  .nav-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+  }
+  .nav-btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .courses-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    gap: 1.1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--gutter);
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) 0.5rem;
+    scrollbar-width: none;
+  }
+  .courses-track::-webkit-scrollbar {
+    display: none;
+  }
+  .course {
+    margin: 0;
+    scroll-snap-align: start;
+  }
+  .course-img {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--sand);
+    border-radius: 999px 999px 0 0;
+  }
+  .course-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .course figcaption {
+    display: block;
+    border-top: 1px solid var(--line);
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+  }
+
   /* ---------- clinics ---------- */
   .clinics {
     background: var(--ink);
@@ -825,6 +949,12 @@ const hasContact = Boolean(contact.whatsapp || contact.instagram || contact.emai
     .works-grid {
       grid-auto-columns: 44%;
     }
+    .courses-track {
+      grid-auto-columns: 42%;
+    }
+    .courses-head h3 {
+      font-size: 2.6rem;
+    }
     .clinic-grid {
       grid-template-columns: 1fr 1fr;
       gap: 1.75rem;
@@ -933,6 +1063,16 @@ const hasContact = Boolean(contact.whatsapp || contact.instagram || contact.emai
     }
     .swipe-hint {
       display: none;
+    }
+    .courses-nav {
+      display: flex;
+    }
+    .courses-track {
+      grid-auto-columns: calc((100% - 2 * 1.25rem) / 3);
+      gap: 1.25rem;
+      margin: 0;
+      padding: 0 0 0.5rem;
+      scroll-padding: 0;
     }
     .works-grid {
       grid-auto-flow: row;

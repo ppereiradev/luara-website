@@ -48,6 +48,17 @@ export const education = [
   },
 ];
 
+// Courses carousel (photos with the certificates), in the order given by the user.
+// `position` = CSS object-position for the 4:5 crop.
+export const courses = [
+  { photo: "fotografia", caption: "Imersão em fotografia odontológica", position: "50% 40%" },
+  { photo: "isolamento", caption: "Imersão de Isolamento Absoluto", position: "64% 50%" },
+  { photo: "facetas", caption: "Imersão em facetas de resina", position: "50% 45%" },
+  { photo: "oclusais", caption: "Imersão em dispositivos oclusais, bruxismo e DTM", position: "50% 35%" },
+  { photo: "laminados", caption: "Imersão em laminados cerâmicos", position: "51% 40%" },
+  { photo: "toxina", caption: "Imersão em toxina botulínica", position: "50% 40%" },
+];
+
 // Clinics: same card size and info. QualyClinic (Caruaru) comes first, on a white
 // background, and has the booking button.
 export const clinics = [
