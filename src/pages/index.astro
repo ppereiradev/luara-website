@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import "../styles/global.css";
-import { site, contact, about, education, courses, clinics, mainClinic, whatsappLink } from "../data/site";
+import { site, contact, about, education, courses, treatments, clinics, mainClinic, whatsappLink } from "../data/site";
 
 import portraitScrubs from "../assets/portrait/luara-scrubs.jpg";
 import portraitBlack from "../assets/portrait/luara-black.png";
@@ -31,6 +31,7 @@ const year = new Date().getFullYear();
 
 const nav = [
   { href: "#sobre", label: "Sobre" },
+  { href: "#tratamentos", label: "Tratamentos" },
   { href: "#trabalhos", label: "Trabalhos" },
   { href: "#formacao", label: "Formação" },
   { href: "#atendimento", label: "Atendimento" },
@@ -48,6 +49,72 @@ const works: Work[] = [
 ];
 
 const hasContact = Boolean(contact.whatsapp || contact.instagram || contact.email);
+
+// Structured data for Google (Dentist / Person / WebSite)
+const ogImage = new URL("/og-image.jpg", site.url).href;
+const place = (c: (typeof clinics)[number]) => {
+  const [street, district] = c.address.split(" · ");
+  const [city, region] = c.city.split(", ");
+  return {
+    "@type": "Dentist",
+    name: c.name,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: district ? `${street}, ${district}` : street,
+      addressLocality: city,
+      addressRegion: region,
+      addressCountry: "BR",
+    },
+    hasMap: c.mapUrl,
+  };
+};
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Dentist",
+      "@id": `${site.url}/#dentista`,
+      name: `${site.title} · Dentista em Caruaru`,
+      alternateName: site.alternateNames,
+      description: site.description,
+      url: site.url,
+      image: ogImage,
+      telephone: "+55 81 98200-0141",
+      address: place(mainClinic).address,
+      hasMap: mainClinic.mapUrl,
+      areaServed: ["Caruaru", "Garanhuns", "Agreste de Pernambuco"].map((name) => ({ "@type": "City", name })),
+      medicalSpecialty: "Dentistry",
+      availableService: treatments.map((t) => ({ "@type": "MedicalProcedure", name: t.name })),
+      department: clinics.map(place),
+      employee: { "@id": `${site.url}/#luara` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${site.url}/#luara`,
+      name: site.title,
+      alternateName: site.alternateNames,
+      jobTitle: "Cirurgiã-Dentista",
+      description: `${site.role} · ${site.specialties} · ${site.cro}`,
+      image: ogImage,
+      url: site.url,
+      hasCredential: { "@type": "EducationalOccupationalCredential", name: site.cro, credentialCategory: "Registro profissional" },
+      alumniOf: [
+        { "@type": "CollegeOrUniversity", name: "Uninassau Caruaru" },
+        { "@type": "EducationalOrganization", name: "IOA IOP Campina Grande" },
+        { "@type": "EducationalOrganization", name: "Primazzia" },
+      ],
+      knowsAbout: ["Prótese Dentária", "Dentística", ...treatments.map((t) => t.name)],
+      worksFor: clinics.map((c) => ({ "@type": "Dentist", name: c.name })),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#site`,
+      url: site.url,
+      name: site.title,
+      inLanguage: "pt-BR",
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -55,15 +122,32 @@ const hasContact = Boolean(contact.whatsapp || contact.instagram || contact.emai
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{site.title} · {site.role}</title>
+    <title>{site.seoTitle}</title>
     <meta name="description" content={site.description} />
+    <link rel="canonical" href={`${site.url}/`} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content={site.title} />
+    <meta name="geo.region" content="BR-PE" />
+    <meta name="geo.placename" content="Caruaru" />
     <meta name="theme-color" content="#f6f3ef" />
     <link rel="icon" href={`${base}favicon.ico`} sizes="any" />
     <link rel="icon" type="image/png" href={`${base}icon-512.png`} />
     <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
-    <meta property="og:title" content={`${site.title} · ${site.role}`} />
-    <meta property="og:description" content={site.description} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={site.title} />
+    <meta property="og:url" content={`${site.url}/`} />
+    <meta property="og:title" content={site.seoTitle} />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Dra. Luara Luiza, dentista em Caruaru" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={site.seoTitle} />
+    <meta name="twitter:description" content={site.description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -92,7 +176,7 @@ const hasContact = Boolean(contact.whatsapp || contact.instagram || contact.emai
           <p class="eyebrow">{site.role} · {site.cro}</p>
           <h1 class="display hero-title">{site.title}</h1>
           <p class="hero-sub">{site.specialties}</p>
-          <p class="hero-city">QualyClinic · {mainClinic.city}</p>
+          <p class="hero-city">Dentista em {mainClinic.city} · QualyClinic</p>
         </div>
       </section>
 
@@ -114,6 +198,30 @@ const hasContact = Boolean(contact.whatsapp || contact.instagram || contact.emai
             <h2 class="display about-title">Sobre mim</h2>
             {about.map((paragraph) => <p>{paragraph}</p>)}
           </div>
+        </div>
+      </section>
+
+      <!-- TRATAMENTOS -->
+      <section id="tratamentos" class="section treatments">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="rule"></span>
+            <h2 class="display">Tratamentos</h2>
+            <p>Odontologia estética e reabilitadora em Caruaru, com planejamento individual para cada sorriso.</p>
+          </div>
+          <ul class="treat-list">
+            {
+              treatments.map((t, i) => (
+                <li class="reveal">
+                  <span class="list-num">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3 class="display">{t.name}</h3>
+                    <p>{t.text}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
         </div>
       </section>
 
@@ -227,7 +335,7 @@ const hasContact = Boolean(contact.whatsapp || contact.instagram || contact.emai
           <div class="section-head reveal">
             <span class="rule"></span>
             <h2 class="display">Atendimento</h2>
-            <p>Onde agendar sua consulta.</p>
+            <p>Consultório em Caruaru e atendimento também em Garanhuns.</p>
           </div>
 
           <div class="clinic-grid">
@@ -672,6 +780,35 @@ const hasContact = Boolean(contact.whatsapp || contact.instagram || contact.emai
     letter-spacing: 0.08em;
   }
 
+  /* ---------- treatments ---------- */
+  .treatments {
+    padding-top: 1rem;
+  }
+  .treat-list {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 1000px;
+    display: grid;
+    border-top: 1px solid var(--line);
+  }
+  .treat-list li {
+    display: grid;
+    grid-template-columns: 2.6rem 1fr;
+    column-gap: 0.75rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .treat-list h3 {
+    font-size: 1.45rem;
+    line-height: 1.3;
+    margin-bottom: 0.3rem;
+  }
+  .treat-list p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
   /* ---------- courses carousel ---------- */
   .courses {
     margin-top: 4rem;
@@ -951,6 +1088,16 @@ const hasContact = Boolean(contact.whatsapp || contact.instagram || contact.emai
     }
     .courses-track {
       grid-auto-columns: 42%;
+    }
+    .treat-list {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 3rem;
+    }
+    .treat-list li {
+      padding: 2rem 0.25rem;
+    }
+    .treat-list h3 {
+      font-size: 1.7rem;
     }
     .courses-head h3 {
       font-size: 2.6rem;

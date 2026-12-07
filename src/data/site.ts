@@ -7,9 +7,25 @@ export const site = {
   specialties: "Prótese Dentária & Dentística",
   city: "Caruaru, PE",
   cro: "CRO-PE 17.503",
+  url: "https://draluaraluiza.com.br",
+  // <title> and meta description: the main terms people search for
+  seoTitle: "Dra. Luara Luiza | Dentista em Caruaru · Prótese e Dentística",
   description:
-    "Dra. Luara Luiza, cirurgiã-dentista especialista em Prótese Dentária e Dentística. Consultas na QualyClinic Odontologia Especializada, em Caruaru, PE.",
+    "Dra. Luara Luiza, dentista em Caruaru (PE), especialista em Prótese Dentária e Dentística. Facetas, lentes e laminados, clareamento e reabilitação do sorriso. Agende na QualyClinic.",
+  // other names people may use when searching for her
+  alternateNames: ["Luara Luiza", "Dra. Luara", "Dentista Luara Luiza", "Luara Luiza de Oliveira"],
 };
+
+// Treatments (based on her specializations, courses and cases on the site)
+export const treatments = [
+  { name: "Facetas em resina", text: "Correção de forma, cor e pequenos desalinhamentos com resina composta." },
+  { name: "Lentes e laminados cerâmicos", text: "Lâminas finas de cerâmica para um sorriso harmônico e duradouro." },
+  { name: "Clareamento dental", text: "Dentes mais claros com acompanhamento e segurança." },
+  { name: "Próteses dentárias", text: "Coroas e próteses que devolvem função e estética ao sorriso." },
+  { name: "Restaurações estéticas", text: "Restaurações em resina com anatomia e cor naturais." },
+  { name: "Placas para bruxismo e DTM", text: "Dispositivos oclusais para proteger os dentes e aliviar a dor." },
+  { name: "Toxina botulínica", text: "Aplicação terapêutica e estética na região orofacial." },
+];
 
 // Fill in to show the buttons in the contact section (leave empty to hide).
 export const contact = {
