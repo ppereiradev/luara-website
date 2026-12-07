@@ -4,7 +4,7 @@ export const site = {
   name: "Luara Luiza",
   title: "Dra. Luara Luiza",
   role: "Cirurgiã-Dentista",
-  specialties: "Prótese Dentária & Dentística",
+  specialties: "Especialista em Dentística e Prótese",
   city: "Caruaru, PE",
   cro: "CRO-PE 17.503",
   url: "https://draluaraluiza.com.br",
@@ -66,14 +66,45 @@ export const education = [
 ];
 
 // Courses carousel (photos with the certificates), in the order given by the user.
+// `context` = one line on what the course is for, shown under the caption.
 // `position` = CSS object-position for the 4:5 crop.
 export const courses = [
-  { photo: "fotografia", caption: "Imersão em fotografia odontológica", position: "50% 40%" },
-  { photo: "isolamento", caption: "Imersão de Isolamento Absoluto", position: "64% 50%" },
-  { photo: "facetas", caption: "Imersão em facetas de resina", position: "50% 45%" },
-  { photo: "oclusais", caption: "Imersão em dispositivos oclusais, bruxismo e DTM", position: "50% 35%" },
-  { photo: "laminados", caption: "Imersão em laminados cerâmicos", position: "51% 40%" },
-  { photo: "toxina", caption: "Imersão em toxina botulínica", position: "50% 40%" },
+  {
+    photo: "fotografia",
+    caption: "Imersão em fotografia odontológica",
+    context: "Registra cada etapa do tratamento e ajuda a planejar o sorriso junto com o paciente.",
+    position: "50% 40%",
+  },
+  {
+    photo: "isolamento",
+    caption: "Imersão de Isolamento Absoluto",
+    context: "Mantém o dente seco e protegido durante o procedimento, o que faz as restaurações durarem mais.",
+    position: "64% 50%",
+  },
+  {
+    photo: "facetas",
+    caption: "Imersão em facetas de resina",
+    context: "Corrige forma, cor e pequenos desalinhamentos com resultado natural e pouco desgaste do dente.",
+    position: "50% 45%",
+  },
+  {
+    photo: "oclusais",
+    caption: "Imersão em dispositivos oclusais, bruxismo e DTM",
+    context: "Placas sob medida que protegem os dentes do ranger e aliviam a dor na mandíbula.",
+    position: "50% 35%",
+  },
+  {
+    photo: "laminados",
+    caption: "Imersão em laminados cerâmicos",
+    context: "Lâminas finas de cerâmica que transformam o sorriso de forma estável e duradoura.",
+    position: "51% 40%",
+  },
+  {
+    photo: "toxina",
+    caption: "Imersão em toxina botulínica",
+    context: "Usada no tratamento do bruxismo e da dor muscular, e também para harmonizar o sorriso.",
+    position: "50% 40%",
+  },
 ];
 
 // Clinics: same card size and info. QualyClinic (Caruaru) comes first, on a white

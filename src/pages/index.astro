@@ -301,7 +301,7 @@ const jsonLd = {
             <div class="courses-head">
               <div>
                 <p class="eyebrow">Cursos & imersões</p>
-                <h3 class="display">Sempre estudando</h3>
+                <h3 class="display">Educação continuada</h3>
               </div>
               <div class="courses-nav" aria-hidden="true">
                 <button type="button" class="nav-btn" data-dir="-1" tabindex="-1">←</button>
@@ -322,7 +322,10 @@ const jsonLd = {
                         style={`object-position:${c.position}`}
                       />
                     </div>
-                    <figcaption>{c.caption}</figcaption>
+                    <figcaption>
+                      <strong>{c.caption}</strong>
+                      <span>{c.context}</span>
+                    </figcaption>
                   </figure>
                 ))
               }
@@ -894,6 +897,18 @@ const jsonLd = {
     font-size: 0.95rem;
     letter-spacing: 0.02em;
     line-height: 1.5;
+  }
+  .course figcaption strong {
+    display: block;
+    font-weight: 400;
+    color: var(--ink);
+  }
+  .course figcaption span {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    letter-spacing: 0;
+    color: var(--ink-soft);
   }
 
   /* ---------- clinics ---------- */
